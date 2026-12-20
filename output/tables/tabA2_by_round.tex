@@ -1,0 +1,22 @@
+{
+\def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
+\begin{tabular}{l*{4}{c}}
+\toprule
+                &     2019         &                  &     2025         &                  \\
+                &\multicolumn{1}{c}{(1)}&\multicolumn{1}{c}{(2)}&\multicolumn{1}{c}{(3)}&\multicolumn{1}{c}{(4)}\\
+                &\multicolumn{1}{c}{All facilities}&\multicolumn{1}{c}{Private}&\multicolumn{1}{c}{All facilities}&\multicolumn{1}{c}{Private}\\
+\midrule
+Born on a Friday&    0.049\sym{**} &    0.066\sym{**} &    0.022         &    0.017         \\
+                &  (0.021)         &  (0.026)         &  (0.019)         &  (0.022)         \\
+\addlinespace
+Born on a Saturday&   -0.041\sym{*}  &    0.001         &   -0.037\sym{*}  &   -0.045\sym{*}  \\
+                &  (0.023)         &  (0.029)         &  (0.021)         &  (0.025)         \\
+\addlinespace
+Born within 2 days of Eid&   -0.084         &   -0.122\sym{*}  &   -0.009         &    0.047         \\
+                &  (0.055)         &  (0.064)         &  (0.048)         &  (0.058)         \\
+\midrule
+Outcome mean    &    0.389         &    0.486         &    0.444         &    0.526         \\
+Observations    &    4,808         &    3,251         &    6,654         &    4,847         \\
+\bottomrule
+\end{tabular}
+}

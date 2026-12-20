@@ -1,0 +1,17 @@
+{
+\def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
+\begin{tabular}{l*{6}{c}}
+\toprule
+                &Breastfed within 1 hour         &                  &Skin-to-skin         &                  &Other liquids first         &                  \\
+                &\multicolumn{1}{c}{(1)}&\multicolumn{1}{c}{(2)}&\multicolumn{1}{c}{(3)}&\multicolumn{1}{c}{(4)}&\multicolumn{1}{c}{(5)}&\multicolumn{1}{c}{(6)}\\
+                &\multicolumn{1}{c}{OLS}&\multicolumn{1}{c}{2SLS}&\multicolumn{1}{c}{OLS}&\multicolumn{1}{c}{2SLS}&\multicolumn{1}{c}{OLS}&\multicolumn{1}{c}{2SLS}\\
+\midrule
+Caesarean delivery&   -0.255\sym{***}&   -0.114         &   -0.058\sym{***}&   -0.215         &    0.095\sym{***}&    0.675         \\
+                &  (0.012)         &  (0.345)         &  (0.012)         &  (0.364)         &  (0.010)         &  (0.414)         \\
+\midrule
+Outcome mean    &    0.275         &    0.275         &    0.304         &    0.304         &    0.267         &    0.267         \\
+Kleibergen-Paap F&                  &      4.5         &                  &      4.4         &                  &      4.4         \\
+Observations    &   11,424         &   11,424         &   10,924         &   10,924         &   11,250         &   11,250         \\
+\bottomrule
+\end{tabular}
+}

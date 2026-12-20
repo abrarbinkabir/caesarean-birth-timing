@@ -1,0 +1,22 @@
+{
+\def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
+\begin{tabular}{l*{6}{c}}
+\toprule
+                &All facilities         &                  &  Private         &                  &   Public         &                  \\
+                &\multicolumn{1}{c}{(1)}&\multicolumn{1}{c}{(2)}&\multicolumn{1}{c}{(3)}&\multicolumn{1}{c}{(4)}&\multicolumn{1}{c}{(5)}&\multicolumn{1}{c}{(6)}\\
+                &\multicolumn{1}{c}{Any CS}&\multicolumn{1}{c}{Planned}&\multicolumn{1}{c}{Any CS}&\multicolumn{1}{c}{Planned}&\multicolumn{1}{c}{Any CS}&\multicolumn{1}{c}{Planned}\\
+\midrule
+Born on a Friday&    0.031\sym{**} &    0.034\sym{**} &    0.026\sym{**} &    0.036\sym{**} &   -0.017         &   -0.009         \\
+                &  (0.012)         &  (0.014)         &  (0.012)         &  (0.017)         &  (0.027)         &  (0.023)         \\
+\addlinespace
+Born on a Saturday&   -0.030\sym{**} &   -0.039\sym{**} &   -0.031\sym{**} &   -0.031         &    0.016         &   -0.032         \\
+                &  (0.014)         &  (0.015)         &  (0.014)         &  (0.019)         &  (0.026)         &  (0.021)         \\
+\addlinespace
+Born within 2 days of Eid&   -0.029         &   -0.040         &    0.027         &   -0.027         &   -0.161\sym{**} &   -0.072         \\
+                &  (0.036)         &  (0.036)         &  (0.032)         &  (0.044)         &  (0.063)         &  (0.055)         \\
+\midrule
+Outcome mean    &    0.706         &    0.421         &    0.849         &    0.510         &    0.343         &    0.191         \\
+Observations    &   11,462         &   11,462         &    8,098         &    8,098         &    3,162         &    3,162         \\
+\bottomrule
+\end{tabular}
+}

@@ -1,0 +1,18 @@
+{
+\def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
+\begin{tabular}{l*{4}{c}}
+\toprule
+                &\multicolumn{1}{c}{(1)}&\multicolumn{1}{c}{(2)}&\multicolumn{1}{c}{(3)}&\multicolumn{1}{c}{(4)}\\
+                &\multicolumn{1}{c}{Poorest 40%}&\multicolumn{1}{c}{Richer 60%}&\multicolumn{1}{c}{Rural}&\multicolumn{1}{c}{Urban}\\
+\midrule
+Born on a Friday&    0.034         &    0.037\sym{**} &    0.041\sym{***}&    0.022         \\
+                &  (0.023)         &  (0.015)         &  (0.015)         &  (0.024)         \\
+\addlinespace
+Born within 2 days of Eid&    0.101         &   -0.078\sym{*}  &   -0.023         &   -0.050         \\
+                &  (0.062)         &  (0.042)         &  (0.041)         &  (0.068)         \\
+\midrule
+Outcome mean    &    0.642         &    0.731         &    0.699         &    0.723         \\
+Observations    &    3,710         &    7,750         &    8,463         &    2,999         \\
+\bottomrule
+\end{tabular}
+}
