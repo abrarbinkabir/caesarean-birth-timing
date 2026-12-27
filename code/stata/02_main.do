@@ -105,7 +105,7 @@ format birth_date %td
 count if missing(birth_date)
 drop if missing(birth_date)
 
-** flagging births dated the 1st or 15th, the most common guessed days
+** flagging births dated the 1st or 15th
 gen birth_day = day(birth_date)
 gen byte day_1_or_15 = inlist(birth_day, 1, 15)
 tab day_1_or_15 round, col
@@ -170,7 +170,7 @@ label variable eid_window "Within 2 days of Eid"
 save "$data/births_daily.dta", replace
 
 
-**-------------------- Main estimates --------------------
+**-------------------- Timing and newborn care estimates --------------------
 
 use "$data/births_sample.dta", clear
 
@@ -189,7 +189,7 @@ eststo pl_private: reghdfe planned_cs `timing' `controls' if birth_sector == 3 `
 eststo cs_public:  reghdfe caesarean  `timing' `controls' if birth_sector == 2 `weight', `birth_fe' vce(cluster cluster_id)
 eststo pl_public:  reghdfe planned_cs `timing' `controls' if birth_sector == 2 `weight', `birth_fe' vce(cluster cluster_id)
 
-** Table 4. caesarean delivery and newborn care, OLS and 2SLS with holiday instruments
+** Table 7. caesarean delivery and newborn care, OLS and 2SLS with holiday instruments
 foreach y in early_breastfeed skin_to_skin prelacteal {
     eststo ols_`y': reghdfe `y' caesarean `controls' if facility_birth `weight', ///
         `birth_fe' vce(cluster cluster_id)
@@ -215,11 +215,11 @@ foreach v in n_planned n_emergency n_vaginal n_home n_planned_private n_planned_
 }
 
 
-**-------------------- Appendix estimates --------------------
+**-------------------- Robustness estimates --------------------
 
 use "$data/births_sample.dta", clear
 
-** Table A1. dropping births dated the 1st or 15th
+** Table 4. dropping births dated the 1st or 15th
 eststo nh_cs: reghdfe caesarean `timing' `controls' if facility_birth & !day_1_or_15 `weight', ///
     `birth_fe' vce(cluster cluster_id)
 eststo nh_pl: reghdfe planned_cs `timing' `controls' if facility_birth & !day_1_or_15 `weight', ///
@@ -227,7 +227,7 @@ eststo nh_pl: reghdfe planned_cs `timing' `controls' if facility_birth & !day_1_
 eststo nh_pl_private: reghdfe planned_cs `timing' `controls' if birth_sector == 3 & !day_1_or_15 `weight', ///
     `birth_fe' vce(cluster cluster_id)
 
-** Table A2. caesarean timing in each round
+** Table 5. caesarean timing in each round
 foreach y in 2019 2025 {
     eststo r_pl_`y': reghdfe planned_cs `timing' `controls' if facility_birth & round == `y' `weight', ///
         `birth_fe' vce(cluster cluster_id)
@@ -235,7 +235,7 @@ foreach y in 2019 2025 {
         `birth_fe' vce(cluster cluster_id)
 }
 
-** Table A3. reduced form in facilities and placebo among home births where no caesarean happens
+** Table 8. reduced form in facilities and placebo among home births where no caesarean happens
 foreach y in early_breastfeed skin_to_skin prelacteal {
     eststo fac_`y': reghdfe `y' `instruments' `controls' if facility_birth `weight', ///
         `birth_fe' vce(cluster cluster_id)
@@ -243,7 +243,7 @@ foreach y in early_breastfeed skin_to_skin prelacteal {
         `birth_fe' vce(cluster cluster_id)
 }
 
-** Table A4. first stage by household wealth and area
+** Table 6. first stage by household wealth and area
 local i = 0
 foreach g in "poorest_40 == 1" "poorest_40 == 0" "rural == 1" "rural == 0" {
     local ++i
