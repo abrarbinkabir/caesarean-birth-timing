@@ -1,6 +1,6 @@
 # Supply-Driven Scheduling? Caesarean Births, Weekends and Holidays in Bangladesh
 
-This paper tests whether planned caesarean births in Bangladesh follow doctors' work calendars. It compares births on Fridays, the weekly holiday, and around Eid with births on other days in private and public facilities, using the last births recorded in the 2019 and 2025 Multiple Indicator Cluster Surveys.
+This paper tests whether the timing of planned caesarean births in Bangladesh follows the working days of doctors and hospitals. It compares births on Fridays, the weekly holiday, and around Eid with births on other days, separately for private and public facilities. The data are the last births recorded in the 2019 and 2025 Multiple Indicator Cluster Surveys.
 
 ## Structure
 
